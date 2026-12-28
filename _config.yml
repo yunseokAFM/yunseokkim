@@ -1,0 +1,17 @@
+# Jekyll settings for GitHub Pages. Page content lives in _data/*.yml (edited with Pages CMS, see .pages.yml).
+title: The Yunseok Kim Group
+# one file per entry (Pages CMS collections; the "Add an entry" button sits at the top of these lists)
+collections:
+  news:
+    output: false
+  gallery:
+    output: false
+  publications:
+    output: false
+exclude:
+  - README.md
+  - CLAUDE.md
+  - research-src
+  - research-preview
+  - logo-drafts
+  - cms-tools

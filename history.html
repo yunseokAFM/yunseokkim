@@ -1,0 +1,143 @@
+---
+layout: default
+title: 수정 기록 | The Yunseok Kim Group
+description: 홈페이지 수정 기록 (관리용)
+nav: none
+noindex: true
+---
+{% raw %}
+<style>
+.hist-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.hist-head p{margin:0;color:var(--muted);font-size:14px}
+.hist-filter{display:flex;gap:6px;flex-wrap:wrap}
+.hist-filter button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--ink-2)}
+.hist-filter button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.hist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.hist li{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:start;padding:14px 4px;border-bottom:1px solid var(--line)}
+.h-when{font-size:13px;color:var(--muted);line-height:1.5}
+.h-when b{display:block;color:var(--ink-2);font-weight:600}
+.h-what{min-width:0}
+.h-tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;margin-right:6px}
+.h-add{background:#e7f4ec;color:#1f6a43}.h-upd{background:#eef2f8;color:#2b4c7e}.h-del{background:#fbeaea;color:#a23a3a}.h-oth{background:var(--line-2);color:var(--ink-2)}
+.h-sec{font-weight:600;color:var(--ink)}
+.h-prev{margin:6px 0 0;font-size:14px;color:var(--ink-2);overflow-wrap:anywhere}
+.h-prev.muted{color:var(--muted)}
+.h-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.h-btns a{font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;white-space:nowrap;color:var(--ink-2);text-decoration:none}
+.h-btns a.undo{border-color:#c96a00;color:#c96a00;font-weight:600}
+.h-btns a:hover{background:var(--soft)}
+.hist-more{margin-top:18px;text-align:center}
+.hist-more button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 16px;cursor:pointer}
+.hist-note{margin-top:28px;font-size:13.5px;color:var(--muted);line-height:1.7}
+@media (max-width:700px){.hist li{grid-template-columns:1fr}.h-btns{justify-content:flex-start}}
+</style>
+{% endraw %}
+<section class="page-head"><div class="wrap"><h1 class="eyebrow eyebrow-lg">수정 기록</h1><p class="lead">홈페이지가 언제, 누구에 의해, 무엇이 바뀌었는지 보여 줍니다. 잘못 바꾼 내용은 <b>되돌리기</b>로 원래대로 돌릴 수 있습니다.</p></div></section>
+<section class="section"><div class="wrap">
+  <div class="hist-head">
+    <div class="hist-filter" id="hfilter">
+      <button data-k="all" class="on">전체</button><button data-k="news">뉴스</button><button data-k="gallery">갤러리</button><button data-k="pubs">논문</button><button data-k="members">구성원</button><button data-k="other">기타</button>
+    </div>
+    <p id="hstatus">불러오는 중…</p>
+  </div>
+  <ol class="hist" id="hlist"></ol>
+  <div class="hist-more"><button id="hmore" hidden>더 보기</button></div>
+  <div class="hist-note">
+    <p><b>되돌리기 방법</b> — [되돌리기]를 누르면 GitHub 요청 화면이 열립니다. 내용은 이미 채워져 있으니 <b>Create / Submit new issue</b>만 누르세요. 1~2분 뒤 그 변경이 취소된 상태로 홈페이지가 다시 만들어지고, 결과가 그 요청에 댓글로 남습니다. (저장소 주인·협업자가 GitHub에 로그인한 상태에서만 처리됩니다.)</p>
+    <p>"기타 변경(구조·디자인)"은 사이트 구조를 바꾼 기록이라 되돌리기 버튼이 없습니다. 필요하면 관리자에게 요청하세요.</p>
+    <p>되돌리기도 하나의 변경으로 기록되므로, 되돌린 것을 다시 되돌릴 수도 있습니다. 같은 파일을 그 뒤에 또 고쳤다면 자동으로 되돌리지 못할 수 있습니다. 그럴 때는 결과 댓글을 확인하세요.</p>
+  </div>
+</div></section>
+{% raw %}
+<script>
+(function () {
+  var REPO = "HKIMSS/ami-lab", BRANCH = "main", PER = 25;
+  var SECT = [
+    [/^_news\//, "뉴스", "news"], [/^_gallery\//, "갤러리", "gallery"], [/^_publications\//, "논문", "pubs"],
+    [/^_data\/students\.yml$/, "구성원 · 학생", "members"], [/^_data\/faculty\.yml$/, "구성원 · 교수/포닥", "members"],
+    [/^_data\/staff\.yml$/, "구성원 · 행정", "members"], [/^_data\/urp\.yml$/, "구성원 · URP", "members"],
+    [/^_data\/alumni\.yml$/, "구성원 · 졸업생", "members"], [/^_data\/visitors\.yml$/, "구성원 · 방문자", "members"],
+    [/^assets\/img\/uploads\//, "사진 업로드", "other"]
+  ];
+  var ACT = { Create: ["추가", "h-add"], Update: ["수정", "h-upd"], Delete: ["삭제", "h-del"] };
+  var page = 1, filter = "all", rows = [];
+  var list = document.getElementById("hlist"), status = document.getElementById("hstatus"), more = document.getElementById("hmore");
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function strip(html) { var d = document.createElement("div"); d.innerHTML = html; return (d.textContent || "").replace(/\s+/g, " ").trim(); }
+  function when(iso) {
+    var d = new Date(iso), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return { day: d.getFullYear() + "." + p(d.getMonth() + 1) + "." + p(d.getDate()), time: p(d.getHours()) + ":" + p(d.getMinutes()) };
+  }
+  function section(path) {
+    for (var i = 0; i < SECT.length; i++) if (SECT[i][0].test(path)) return SECT[i];
+    return [null, "기타", "other"];
+  }
+  function frontValue(txt, key) {
+    var m = txt.match(new RegExp("^" + key + ":\\s*(.*)$", "m"));
+    if (!m) return "";
+    var v = m[1].trim();
+    if ((v[0] === "'" && v.slice(-1) === "'") || (v[0] === '"' && v.slice(-1) === '"')) v = v.slice(1, -1).replace(/''/g, "'");
+    return v;
+  }
+  function preview(path, sha) {        // one-line summary of an entry file at a given commit (raw file, no API quota)
+    if (!/^_(news|gallery|publications)\//.test(path)) return Promise.resolve("");
+    return fetch("https://raw.githubusercontent.com/" + REPO + "/" + sha + "/" + encodeURI(path))
+      .then(function (r) { return r.ok ? r.text() : ""; })
+      .then(function (t) {
+        if (!t) return "";
+        if (path.indexOf("_news/") === 0) return (frontValue(t, "date").slice(0, 7) + " · " + strip(frontValue(t, "text"))).replace(/^ · /, "");
+        if (path.indexOf("_gallery/") === 0) return frontValue(t, "title");
+        var n = frontValue(t, "num"); return (n && n !== "null" ? "#" + n + " " : "") + strip(frontValue(t, "text"));
+      }).catch(function () { return ""; });
+  }
+  function render() {
+    var shown = rows.filter(function (r) { return filter === "all" || r.key === filter; });
+    list.innerHTML = shown.map(function (r) {
+      var w = when(r.date), undo = "https://github.com/" + REPO + "/issues/new?title=" + encodeURIComponent("되돌리기 " + r.sha.slice(0, 7)) +
+        "&body=" + encodeURIComponent("이 변경을 되돌립니다.\n\n- 변경: " + r.msg + "\n- 날짜: " + w.day + " " + w.time + "\n- 커밋: " + r.sha + "\n\n(이 요청은 자동으로 처리됩니다. 제출 버튼만 누르세요.)");
+      return '<li><div class="h-when"><b>' + w.day + "</b>" + w.time + " · " + esc(r.who) + '</div><div class="h-what"><span class="h-tag ' + r.cls + '">' + r.act +
+        '</span><span class="h-sec">' + esc(r.sec) + "</span>" + (r.prev ? '<p class="h-prev">' + esc(r.prev) + "</p>" : '<p class="h-prev muted">' + esc(r.msg) + "</p>") +
+        '</div><div class="h-btns"><a href="https://github.com/' + REPO + "/commit/" + r.sha + '" target="_blank" rel="noopener">자세히</a>' + (r.undoable ? '<a class="undo" href="' + undo + '" target="_blank" rel="noopener">되돌리기</a>' : "") + '</div></li>';
+    }).join("") || '<li><div class="h-prev muted">이 분류의 기록이 없습니다.</div></li>';
+  }
+  function load() {
+    status.textContent = "불러오는 중…";
+    more.hidden = true;
+    fetch("https://api.github.com/repos/" + REPO + "/commits?sha=" + BRANCH + "&per_page=" + PER + "&page=" + page)
+      .then(function (r) { if (!r.ok) throw new Error(r.status === 403 ? "GitHub 조회 한도를 넘었습니다. 잠시 뒤 새로고침하세요." : "기록을 불러오지 못했습니다 (" + r.status + ")."); return r.json(); })
+      .then(function (cs) {
+        return Promise.all(cs.map(function (c) {
+          var msg = c.commit.message.split("\n")[0], m = msg.match(/^(Create|Update|Delete) (.+?) \(via Pages CMS\)$/);
+          var row = { sha: c.sha, date: c.commit.author.date, msg: msg, who: c.author ? c.author.login : c.commit.author.name };
+          if (m) {
+            row.undoable = true;
+            var s = section(m[2]);
+            row.act = ACT[m[1]][0]; row.cls = ACT[m[1]][1]; row.sec = s[1]; row.key = s[2];
+            var at = m[1] === "Delete" ? (c.parents[0] || {}).sha : c.sha;
+            return preview(m[2], at).then(function (p) { row.prev = p; return row; });
+          }
+          var rv = /^Revert |^Restore |^되돌리기/.test(msg);
+          row.undoable = rv;               // structure / design commits: no undo button (ask the site admin)
+          row.act = rv ? "되돌림" : "기타 변경"; row.cls = rv ? "h-upd" : "h-oth"; row.sec = rv ? "" : "구조·디자인"; row.key = "other"; row.prev = "";
+          return row;
+        })).then(function (more_rows) {
+          rows = rows.concat(more_rows);
+          render();
+          status.textContent = rows.length + "개 기록 (최신순)";
+          more.hidden = cs.length < PER;
+        });
+      })
+      .catch(function (e) { status.textContent = e.message; });
+  }
+  document.getElementById("hfilter").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    filter = b.getAttribute("data-k");
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function (x) { x.classList.toggle("on", x === b); });
+    render();
+  });
+  more.addEventListener("click", function () { page += 1; load(); });
+  load();
+})();
+</script>
+{% endraw %}

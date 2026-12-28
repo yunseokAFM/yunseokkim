@@ -1,0 +1,22 @@
+---
+layout: default
+title: Publications | The Yunseok Kim Group
+description: Full publication list of the Yunseok Kim Research Group.
+nav: Publications
+---
+{%- assign npub = 0 -%}{%- for p in site.publications -%}{%- if p.num -%}{%- assign npub = npub | plus: 1 -%}{%- endif -%}{%- endfor -%}<section class="page-head"><div class="wrap"><p class="eyebrow">Publications</p><h1>Publications</h1><p class="lead">{{ npub }} peer-reviewed papers. Corresponding authors marked with #, Equivalent authors marked with *</p></div></section>
+<section class="section"><div class="wrap">
+  <div class="pubbar">
+    <input id="pubq" type="search" placeholder="Search title, author or journal&hellip;" autocomplete="off">
+    <p id="pubcount" class="pubcount"></p>
+  </div>
+  {%- assign _keys = "" -%}{%- for _it in site.publications -%}{%- assign _y = _it.year | append: "" | slice: -4, 4 | plus: 0 -%}{%- if _it.highlight -%}{%- assign _n = 99999 -%}{%- elsif _it.order_key -%}{%- assign _n = _it.order_key | plus: 0 -%}{%- else -%}{%- assign _n = _it.num | times: 10 -%}{%- endif -%}{%- assign _k = _y | times: 100000 | plus: _n -%}{%- assign _inv = 99999999999 | minus: _k | prepend: "00000000000" | slice: -11, 11 -%}{%- assign _i = forloop.index0 | prepend: "0000" | slice: -4, 4 -%}{%- assign _keys = _keys | append: "," | append: _inv | append: "-" | append: _i -%}{%- endfor -%}{%- assign _ord = _keys | remove_first: "," | split: "," | sort -%}<nav class="yearchips">{%- assign last = "" -%}
+{%- for _s in _ord -%}{%- assign _ix = _s | split: "-" | last | plus: 0 -%}{%- assign p = site.publications[_ix] -%}{%- assign yr = p.year | append: "" -%}{%- if yr != last -%}{%- assign yid = yr | remove: " " | remove: "-" -%}<a href="#y{{ yid }}">{{ yr }}</a>{%- assign last = yr -%}{%- endif -%}{%- endfor -%}</nav>
+  <div id="publist">{%- assign last = "" -%}
+{%- for _s in _ord -%}{%- assign _ix = _s | split: "-" | last | plus: 0 -%}{%- assign p = site.publications[_ix] -%}
+{%- assign yr = p.year | append: "" -%}{%- if yr != last -%}{%- if last != "" -%}</ol></section>{%- endif -%}{%- assign yid = yr | remove: " " | remove: "-" -%}<section class="pub-year" id="y{{ yid }}"><h2>{{ yr }}</h2><ol class="pubs">{%- assign last = yr -%}{%- endif -%}
+{%- if p.text contains 'class="pi' -%}{%- assign t = p.text -%}{%- else -%}{%- assign t = p.text | replace: "Yunseok Kim", '<b class="pi">Yunseok Kim</b>' -%}{%- endif -%}
+<li class="pub{% if p.highlight %} pub-hl{% endif %}" data-s="{{ p.text | append: ' ' | append: p.note | strip_html | strip | downcase | escape }}"><span class="pub-no">{% if p.num %}{% if p.num < 10 %}0{% endif %}{{ p.num }}{% else %}—{% endif %}</span><div class="pub-txt">{{ t }}{% if p.note %} <span class="pub-note">{{ p.note }}</span>{% endif %}</div></li>
+{%- endfor -%}</ol></section></div>
+  <p id="pubempty" class="pubempty" hidden>No matching publication.</p>
+</div></section>

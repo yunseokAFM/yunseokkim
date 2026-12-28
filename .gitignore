@@ -1,0 +1,8 @@
+_site/
+__pycache__/
+# kept on the lab PC only (paper source figures, Blender renders, preview images)
+research-src/
+research-preview/
+cms-tools/_orig/
+# kept on the lab PC only (detailed change log, formerly README.md)
+CHANGELOG.local.md

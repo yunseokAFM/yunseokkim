@@ -1,0 +1,184 @@
+- group: Ph.D. students
+  name_ko: 김진아
+  name: Jina Kim
+  photo: assets/img/members-02.jpg
+  role: PhD course
+  research:
+  - Ferroelectrics(HfO2)
+  - AI · Machine learning
+  email:
+  - jinasky@skku.edu
+  - jin0214043@gmail.com
+- group: Ph.D. students
+  name_ko: 허승재
+  name: Seungjae Heo
+  photo: assets/img/members-03.jpg
+  role: Combined BS-MS-PhD course
+  info:
+  - 2022. 07 ~ present
+  research:
+  - Ferroelectrics
+  - AI · Machine learning
+  education:
+  - B.S. 2023 Sungkyunkwan University
+  email:
+  - djm04099@gmail.com
+  - djm04099@g.skku.edu
+- group: Ph.D. students
+  name_ko: 김민형
+  name: Minhyung Kim
+  photo: assets/img/members-04.jpg
+  role: Combined MS-PhD course
+  research:
+  - Ferroelectrics(HfO2)
+  - AI · Machine learning
+  email:
+  - kimmh9009@g.skku.edu
+  - kimmh9009@gmail.com
+- group: Ph.D. students
+  name_ko: 조현아
+  name: Hyunah Cho
+  photo: assets/img/members-05.jpg
+  role: PhD course
+  research:
+  - Ferroelectrics(HfO2)
+  email:
+  - choha312@skku.edu
+- group: Ph.D. students
+  name_ko: 김홍석
+  name: Hongseok Kim
+  photo: assets/img/members-06.jpg
+  role: PhD course
+  info:
+  - 2023. 04 ~ present
+  - BS/​MS in our research group
+  research:
+  - Ferroelectrics
+  - AI · Machine learning
+  education:
+  - B.S. 2024 Sungkyunkwan University
+  - M.S. 2026 Sungkyunkwan University
+  email:
+  - hhhh989@skku.edu
+  - hhhh989@g.skku.edu
+- group: Ph.D. students
+  name_ko: 이신형
+  name: Shinhyeong Lee
+  photo: assets/img/members-09.jpg
+  role: Combined BS-MS-PhD course
+  info:
+  - 2024. 01 ~ present
+  research:
+  - Ferroelectrics
+  - AI · Machine learning
+  education:
+  - B.S. 2025 Sungkyunkwan University
+  email:
+  - leesh2784@g.skku.edu
+  - leesh2784@naver.com
+- group: Ph.D. students
+  name_ko: 박민승
+  name: Minseung Park
+  photo: assets/img/members-12.jpg
+  role: Combined MS-PhD course
+  info:
+  - 2025. 04 ~ present
+  research:
+  - Ferroelectrics
+  - AI · Machine learning
+  education:
+  - B.S. 2025 Sungkyunkwan University
+  email:
+  - sssseung99@g.skku.edu
+  - sssseung99@skku.edu
+- group: Ph.D. students
+  name: Boxin Chen
+  role: PhD course (co-advisory with Prof. M. Kim)
+  email:
+  - chenboxin@skku.edu
+  email_hide_at: true
+- group: Ph.D. students
+  name_ko: 권현희
+  name: Hyunhee Kwon
+  role: PhD course (co-advisory with Prof. M. Kim)
+  email:
+  - zkgus@naver.com
+  email_hide_at: true
+- group: Ph.D. students
+  name_ko: 조윤성
+  name: Yun Seong Cho
+  role: Combined MS-PhD course (co-advisory with Prof. J. Kang)
+  email:
+  - choys0617@g.skku.edu
+  email_hide_at: true
+- group: M.S. students
+  name_ko: 이수민
+  name: Sumin Lee
+  photo: assets/img/members-07.jpg
+  role: MS course
+  info:
+  - 2024. 01 ~ present
+  research:
+  - Hydrogen storage materials
+  - Corrosion
+  - AI · Machine learning
+  education:
+  - B.S. 2024 Ajou University
+  email:
+  - bab08160@g.skku.edu
+  - bab08160@naver.com
+- group: M.S. students
+  name_ko: 권세민
+  name: Semin Kwon
+  photo: assets/img/members-08.jpg
+  role: MS course
+  info:
+  - 2024. 08 ~ present
+  research:
+  - Ferroelectrics
+  education:
+  - B.S. 2024 Yeungnam University
+  email:
+  - ksm5247@skku.edu
+  - ksm5247@naver.com
+- group: M.S. students
+  name_ko: 최혜경
+  name: Hyekyung Choi
+  photo: assets/img/members-13.jpg
+  role: Combined BS-MS course
+  info:
+  - 2024. 01 ~ present
+  research:
+  - Hydrogen storage materials
+  education:
+  - B.S. 2024 Sungkyunkwan University
+  email:
+  - chk4690@g.skku.edu
+  - chk4690@naver.com
+- group: M.S. students
+  name_ko: 장재영
+  name: Jaeyoung Jang
+  photo: assets/img/members-14.jpg
+  role: Combined BS-MS course
+  info:
+  - 2025. 06 ~ present
+  research:
+  - Ferroelectrics
+  education:
+  - B.S. 2026 Sungkyunkwan University
+  email:
+  - imojjy@g.skku.edu
+- group: M.S. students
+  name_ko: 김예영
+  name: Yeyeong Kim
+  photo: assets/img/members-15.jpg
+  role: Combined BS-MS course
+  info:
+  - 2025. 07 ~ present
+  research:
+  - AI · Machine learning
+  education:
+  - B.S. 2026 Sungkyunkwan University
+  email:
+  - eeyung0302@gmail.com
+  - eeyung0302@g.skku.edu

@@ -1,0 +1,141 @@
+# Pages CMS (https://pagescms.org): web forms for the site's lists. Each entry below is one menu item = one tab.
+# News, Gallery and Publications are collections (one file per entry in _news, _gallery, _publications): the list is
+# shown newest first and "Add an entry" is at the top. The other menus edit one list file in _data (newest first).
+# The site sorts everything by date / year / number itself. Uploaded pictures go to assets/img/uploads.
+media:
+  input: assets/img/uploads
+  output: assets/img/uploads
+
+content:
+  - name: news
+    label: "News · 뉴스"
+    type: collection
+    path: _news
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    view:
+      fields: [date, text]
+      primary: text
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: date, label: "날짜 (사이트에는 'Nov. 2026'처럼 달까지만 표시)", type: date, required: true }
+      - { name: text, label: "내용", type: rich-text, required: true }
+      - name: images
+        label: "사진"
+        type: object
+        list: true
+        fields:
+          - { name: src, label: "사진 파일", type: image }
+          - { name: alt, label: "사진 설명 (비워 두면 내용 앞부분 사용)", type: string }
+      - { name: short, label: "홈 화면용 짧은 문장 (비워 두면 내용 그대로)", type: string }
+      - { name: home_highlight, label: "홈 화면에서 파란색 강조", type: boolean }
+      - { name: home_pin, label: "(고급) 홈 화면 아래 고정 순서 1, 2, 3…", type: number }
+      - { name: home_html, label: "(고급) 고정 항목의 홈 화면 HTML", type: text }
+
+  - name: gallery
+    label: "Gallery · 갤러리"
+    type: collection
+    path: _gallery
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: date, label: "날짜 (정렬용, 화면에는 안 보임)", type: date, required: true }
+      - { name: title, label: "제목 (예: May 2026 Spring Picnic)", type: string, required: true }
+      - { name: photos, label: "사진", type: image, list: true }
+      - { name: alt, label: "(고급) 사진 설명 (비워 두면 제목)", type: string }
+      - { name: muted, label: "(고급) 제목 흐리게", type: boolean }
+
+  - name: publications
+    label: "Publications · 논문"
+    type: collection
+    path: _publications
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    view:
+      fields: [num, year, text]
+      primary: text
+      sort: [num, year]
+      default: { sort: num, order: desc }
+    fields:
+      - { name: num, label: "번호 (예: 227)", type: number, required: true }
+      - { name: year, label: "연도 (예: 2026)", type: string, required: true }
+      - { name: text, label: "인용문 (\"제목\", 저자, 저널 권, 쪽 (연도)) — Yunseok Kim은 자동으로 굵게", type: text, required: true }
+      - { name: note, label: "비고 (예: [IF 14.1, corresponding author])", type: string }
+      - { name: highlight, label: "강조 표시 (그 해 맨 위로 올라감)", type: boolean }
+      - { name: order_key, label: "(고급) 번호 없는 항목의 정렬값 (번호×10, 예: 222와 223 사이 → 2225)", type: number }
+
+  - name: students
+    label: "Members · 학생 (졸업하면 여기서 지우고 졸업생에 추가)"
+    type: file
+    path: _data/students.yml
+    list: true
+    fields:
+      - { name: group, label: "구분", type: select, options: { values: ["Ph.D. students", "M.S. students"] }, required: true }
+      - { name: name, label: "영문 이름", type: string, required: true }
+      - { name: name_ko, label: "한글 이름", type: string }
+      - { name: photo, label: "사진", type: image }
+      - { name: role, label: "과정 (예: MS course, PhD course, Combined MS-PhD course)", type: string }
+      - { name: info, label: "기간 등 (예: 2025. 04 ~ present)", type: string, list: true }
+      - { name: research, label: "연구 분야 (\"AI · Machine learning\"은 강조 색)", type: string, list: true }
+      - { name: education, label: "학력 (예: B.S. 2025 Sungkyunkwan University)", type: string, list: true }
+      - { name: email, label: "이메일", type: string, list: true }
+      - { name: email_hide_at, label: "이메일 @ 를 ' at ' 으로 표시", type: boolean }
+
+  - name: faculty
+    label: "Members · 교수/포닥"
+    type: file
+    path: _data/faculty.yml
+    list: true
+    fields:
+      - { name: name, label: "이름", type: string, required: true }
+      - { name: photo, label: "사진", type: image }
+      - { name: role, label: "직책", type: string }
+
+  - name: staff
+    label: "Members · 행정"
+    type: file
+    path: _data/staff.yml
+    list: true
+    fields:
+      - { name: name, label: "이름", type: string, required: true }
+      - { name: email, label: "이메일", type: string, list: true }
+      - { name: email_hide_at, label: "이메일 @ 를 ' at ' 으로 표시", type: boolean }
+
+  - name: urp
+    label: "Members · 학부연구생 URP"
+    type: file
+    path: _data/urp.yml
+    list: true
+    fields:
+      - { name: term, label: "학기 (예: 2027년 1학기)", type: string, required: true }
+      - { name: names, label: "이름들 (쉼표로 구분)", type: string, required: true }
+
+  - name: alumni
+    label: "Members · 졸업생"
+    type: file
+    path: _data/alumni.yml
+    list: true
+    fields:
+      - { name: name, label: "이름 (예: Kyubin Hwang (황규빈))", type: string, required: true }
+      - { name: photo, label: "사진 (없으면 비워 두고 이니셜 입력)", type: image }
+      - { name: initials, label: "이니셜 (사진 없을 때)", type: string }
+      - { name: degree, label: "학위, 연도 (예: MS, 2027 — 연도를 맨 끝에, 최신순 자동 정렬)", type: string, required: true }
+      - { name: now, label: "현재 소속 (예: Samsung Electronics (삼성전자), 모르면 비워 두기)", type: string }
+
+  - name: visitors
+    label: "Members · 방문자"
+    type: file
+    path: _data/visitors.yml
+    list: true
+    fields:
+      - { name: name, label: "이름", type: string, required: true }
+      - { name: photo, label: "사진", type: image }
+      - { name: initials, label: "이니셜 (사진 없을 때)", type: string }
+      - { name: degree, label: "내용, 연도", type: string, required: true }
+      - { name: now, label: "현재 소속", type: string }

@@ -1,0 +1,4 @@
+- name: 허송심
+  email:
+  - song79@skku.edu
+  email_hide_at: true

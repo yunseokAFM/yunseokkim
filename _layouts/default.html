@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">{% if page.noindex %}
+<meta name="robots" content="noindex, nofollow">{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html">
+      <img class="brand-mark" src="assets/img/ami-logo.png" alt="AMI Lab" width="86" height="30">
+      <span class="brand-txt"><b>The Yunseok Kim Group</b><i>AMI Lab &middot; SKKU</i></span>
+    </a>
+    <img class="brand-emblem" src="assets/img/skku-emblem.png" alt="Sungkyunkwan University emblem" width="44" height="44">
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav"><a href="index.html"{% if page.nav == "Home" %} class="on"{% endif %}>Home</a><a href="professor.html"{% if page.nav == "Professor" %} class="on"{% endif %}>Professor</a><div class="nav-dd"><a href="research.html"{% if page.nav == "Research" %} class="on"{% endif %} aria-haspopup="true">Research</a><div class="dd"><a href="research.html#all">All research</a><a href="research.html#t1"><b>01</b>Semiconductor &amp; ferroelectric materials</a><a href="research.html#t2"><b>02</b>Advanced AFM imaging &amp; spectroscopy</a><a href="research.html#t3"><b>03</b>Machine learning &amp; agentic AI</a><a href="research.html#t4"><b>04</b>Electrochemical &amp; hydrogen energy</a></div></div><div class="nav-dd"><a href="members.html"{% if page.nav == "Members" %} class="on"{% endif %} aria-haspopup="true">Members</a><div class="dd"><a href="members.html#all">All members</a><a href="members.html#faculty"><b>01</b>Faculty &amp; Post-doc</a><a href="members.html#phd"><b>02</b>Ph.D. students</a><a href="members.html#ms"><b>03</b>M.S. students</a></div></div><a href="facilities.html"{% if page.nav == "Facilities" %} class="on"{% endif %}>Facilities</a><a href="publications.html"{% if page.nav == "Publications" %} class="on"{% endif %}>Publications</a><a href="news.html"{% if page.nav == "News" %} class="on"{% endif %}>News</a><a href="gallery.html"{% if page.nav == "Gallery" %} class="on"{% endif %}>Gallery</a><a href="contact.html"{% if page.nav == "Contact" %} class="on"{% endif %}>Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+{{ content }}</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="foot-logo"><img src="assets/img/skku-signature-foot.png" alt="Sungkyunkwan University" width="185" height="44"></p>
+      <p class="foot-name">The Yunseok Kim Research Group</p>
+      <p class="foot-addr">School of Advanced Materials Science and Engineering, Sungkyunkwan University (SKKU), 2066 Seobu-ro, Jangan-gu, Suwon, Gyeonggi-do 16419, Republic of Korea</p>
+    </div>
+    <div class="foot-meta">
+      <p>Tel &nbsp;<a href="tel:+82312907405">+82-31-290-7405</a></p>
+      <p>E-mail &nbsp;<a href="mailto:yunseokkim@skku.edu">yunseokkim<span> at </span>skku.edu</a></p>
+      <p>Homepage &nbsp;<a href="https://spm.skku.edu" target="_blank" rel="noopener">spm.skku.edu</a></p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

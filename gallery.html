@@ -1,0 +1,12 @@
+---
+layout: default
+title: Gallery | The Yunseok Kim Group
+description: Photos from the Yunseok Kim Research Group.
+nav: Gallery
+---
+<section class="page-head"><div class="wrap"><p class="eyebrow">Gallery</p><h1>Gallery</h1><p class="lead">Life in the group.</p></div></section>
+<section class="section"><div class="wrap">{%- assign _keys = "" -%}{%- for _it in site.gallery -%}{%- assign _k = _it.date | date: "%Y%m%d" | plus: 0 -%}{%- assign _inv = 99999999999 | minus: _k | prepend: "00000000000" | slice: -11, 11 -%}{%- assign _i = forloop.index0 | prepend: "0000" | slice: -4, 4 -%}{%- assign _keys = _keys | append: "," | append: _inv | append: "-" | append: _i -%}{%- endfor -%}{%- assign _ord = _keys | remove_first: "," | split: "," | sort -%}
+{%- for _s in _ord -%}{%- assign _ix = _s | split: "-" | last | plus: 0 -%}{%- assign g = site.gallery[_ix] -%}
+<section class="gsec"><h2{% if g.muted %} class="muted"{% endif %}>{{ g.title }}</h2><div class="gtiles">{% for p in g.photos %}<button class="tile" data-full="{{ p }}"><img class="" src="{{ p }}" alt="{% if g.alt != nil %}{{ g.alt | escape }}{% else %}{{ g.title | escape }}{% endif %}" loading="lazy"></button>{% endfor %}</div></section>
+{% endfor -%}</div></section>
+<div id="lightbox" class="lightbox" hidden><button class="lb-close" aria-label="Close">&times;</button><img alt=""></div>

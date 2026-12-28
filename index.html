@@ -1,0 +1,100 @@
+---
+layout: default
+title: The Yunseok Kim Group | SKKU
+description: AI-Integrated Materials Imaging Laboratory (AMI Lab), School of Advanced Materials Science and Engineering, Sungkyunkwan University.
+nav: Home
+---
+<section class="hero">
+  <div class="hero-art" role="img" aria-label="An atomic force microscope tip descending towards a
+       glowing, finely ridged nanostructured surface"></div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <p class="hero-eyebrow"><span class="rule" aria-hidden="true"></span>AMI Lab &middot; Sungkyunkwan University</p>
+      <h1>AI-Integrated Materials Imaging Laboratory</h1>
+      <p class="hero-sub">The Yunseok Kim Research Group @ SKKU<br>School of Advanced Materials Science and Engineering</p>
+      <p class="hero-ko">성균관대학교 신소재공학부 AI 재료이미징 연구실</p>
+      <div class="hero-cta">
+        <a class="btn gold" href="research.html">Explore our research <span aria-hidden="true">&#8594;</span></a>
+        <a class="btn ghost" href="#join">Join our lab</a>
+      </div>
+      <ul class="hero-tags">
+        <li>Atomic force microscopy</li>
+        <li>Machine learning</li>
+        <li>Ferroelectrics &amp; energy materials</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="ticker" aria-label="Latest news">
+  <div class="ticker-in">
+    <a class="ticker-label" href="news.html">Latest news</a>
+    <div class="ticker-view">{%- assign _tm = "Jan.,Feb.,Mar.,Apr.,May,June,July,Aug.,Sep.,Oct.,Nov.,Dec." | split: "," -%}{%- assign _tkeys = "" -%}{%- for _it in site.news -%}{%- assign _k = _it.date | date: "%Y%m%d" | plus: 0 -%}{%- assign _inv = 99999999999 | minus: _k | prepend: "00000000000" | slice: -11, 11 -%}{%- assign _i = forloop.index0 | prepend: "0000" | slice: -4, 4 -%}{%- assign _tkeys = _tkeys | append: "," | append: _inv | append: "-" | append: _i -%}{%- endfor -%}{%- assign _tord = _tkeys | remove_first: "," | split: "," | sort -%}{%- capture _titems -%}{%- for _s in _tord limit:5 -%}{%- assign _ix = _s | split: "-" | last | plus: 0 -%}{%- assign n = site.news[_ix] -%}{%- assign _mi = n.date | date: "%m" | plus: 0 | minus: 1 -%}<li><a href="news.html"><span class="t-date">{{ _tm[_mi] }} {{ n.date | date: "%Y" }}</span><span class="t-txt">{% if n.short %}{{ n.short | strip_html | strip }}{% else %}{{ n.text | strip_html | strip }}{% endif %}</span></a></li>{%- endfor -%}{%- endcapture -%}
+      <div class="ticker-track"><ul class="ticker-list">{{ _titems }}</ul><ul class="ticker-list" aria-hidden="true">{{ _titems | replace: '<a href=', '<a tabindex="-1" href=' }}</ul></div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap about-grid">
+    <div class="about-main"><div class="sec-head"><h2 class="eyebrow eyebrow-lg">About our laboratory</h2></div><p class="about-en">We study material properties in functional materials and devices using various imaging techniques combined with machine learning algorithms. In particular, we study material properties in the applications of information and energy technologies by advanced atomic force microscopy(AFM) techniques combined with machine learning algorithms.</p></div>
+    <aside class="about-ko"><p>AI 재료이미징 연구실에서는 반도체 및 에너지 소재 연구를 진행하며, AI/머신러닝에 기반한 소재물성 분석과 원자힘현미경을 활용한 분석 등에 대한 연구를 수행하고 있습니다. 머신러닝을 활용한 물성 연구에 관심있는 분들은 yunseokkim at skku.edu로 연락해주길 바랍니다.</p><p class="about-note">대학원생, 학부연구생(3학년 2학기부터 지원가능) 및 포스닥 모집에 대한 자세한 사항은 아래 공고를 참고하길 바랍니다.</p>
+      <a class="inline-link" href="#join">모집 공고 보기 &#8594;</a></aside>
+  </div>
+</section>
+<section class="section soft"><div class="wrap"><div class="sec-head"><h2 class="eyebrow eyebrow-lg">Research areas</h2></div><div class="rcards"><a class="rcard" href="research.html#t1"><span class="rcard-img"><img src="assets/img/research/card1.jpg" alt="Semiconductor materials / Functional dielectric and ferroelectric materials" loading="lazy" style="object-fit:contain"></span><span class="rcard-body"><b>Semiconductor materials / Functional dielectric and ferroelectric materials</b><span>We study HfO₂-based ferroelectric thin films and BaTiO₃-based dielectric and ferroelectric ceramics. We fabricate dielectric...</span></span></a><a class="rcard" href="research.html#t2"><span class="rcard-img"><img src="assets/img/research/card2.jpg" alt="Advanced AFM imaging and spectroscopy" loading="lazy" style="object-fit:contain"></span><span class="rcard-body"><b>Advanced AFM imaging and spectroscopy</b><span>We develop and apply advanced atomic force microscopy (AFM, 원자힘현미경) techniques to measure electromechanical, electrical, and...</span></span></a><a class="rcard" href="research.html#t3"><span class="rcard-img"><img src="assets/img/research/card3.jpg" alt="Machine learning, agentic AI, and autonomous experiments" loading="lazy" style="object-fit:contain"></span><span class="rcard-body"><b>Machine learning, agentic AI, and autonomous experiments</b><span>We combine machine learning with AFM to extract more from less data: deep neural networks denoise piezoresponse spectra,...</span></span></a><a class="rcard" href="research.html#t4"><span class="rcard-img"><img src="assets/img/research/card4.jpg" alt="Electrochemical and hydrogen energy materials" loading="lazy" style="object-fit:contain"></span><span class="rcard-body"><b>Electrochemical and hydrogen energy materials</b><span>We study hydrogen storage, electrochemical energy, and catalytic materials, with a focus on understanding structural and...</span></span></a></div></div></section>
+<section class="section" id="join">
+  <div class="wrap"><div class="sec-head"><h2 class="eyebrow eyebrow-lg">Join the group</h2></div>
+    <p class="join-label">학부연구생/대학원생(2027년 전기 모집)/포스닥 모집</p>
+    <details class="panel join-panel">
+      <summary><span class="join-sum"><b>모집 공고 보기</b><span>저희와 함께할 학부연구생, 대학원생과 포스닥을 모집합니다. 클릭해서 자세한 내용을 확인하세요!</span></span></summary>
+      <div class="panel-body">
+        <div class="rich"><h3 class="r-h3">1. 2026년 진행 중인 연구과제명</h3>
+<h4 class="r-h4">(1) 데이터 환류체계 기반 AI 설계를 통한 고성능 반도체 소자용 강유전 박막 소재 개발</h4>
+<h4 class="r-h4">(2) In-memory 컴퓨팅용 강유전체 개발을 위한 전주기 AI 기술</h4>
+<h4 class="r-h4">(3) 메모리∙VMM용 멤캐패시터를 위한 CMOS 호환 고차원 조성 강유전체 소재 개발</h4>
+<h4 class="r-h4">(4) 고성능 반도체소자를 위한 하프늄산화물에서의 응력제어기술 및 AI 기반 강유전성 극대화 메커니즘 연구</h4>
+<h4 class="r-h4">(5) 첨단소재기술연구소(반도체 패키징)</h4>
+<h4 class="r-h4">(6) AFM 기반 MLCC chip 용량 특성 변화 메커니즘 연구</h4>
+<h4 class="r-h4">(7) Core-Ligand 기반 박막형 센싱 소재 개발</h4>
+<h4 class="r-h4">(8) AI기반 멀티모달센서 신호의 고감도 정제 및 패턴 인지 기술 개발</h4>
+<h4 class="r-h4">(9) 고체수소저장소재 표면 분석 기술을 통한 수소화 및 탈수소화 거동 연구</h4>
+<h4 class="r-h4">(10) 고체수소저장소재의 표면 분석 및 초기 수소화 메커니즘 연구</h4>
+<h3 class="r-h3">2. 연구주제 (대학원생 및 포스닥 병역특례 가능, <span class="hl-b">석박통합과정생 생활비 추가 지원</span>)</h3>
+<p class="r-note"><span class="hl-o">모든 대학원생들이 AI를 각자의 연구 주제와 연계하여 연구의 일부로 수행하도록 권장하고 있습니다.</span></p>
+<h4 class="r-h4">(1) 반도체소재 개발 연구</h4>
+<p class="r-li">차세대 반도체소재로써 최근 관심이 집중되고 있는 HfO2 기반 초박막 물질 연구 및 이에 대한 AI 적용 연구를 함께할 학생을 찾습니다. 본 연구실에서의 HfO2 연구결과를 세계 최고 논문지인 <a class="hl-o" href="https://www.science.org/doi/10.1126/science.abk3195" target="_blank" rel="noopener">Science에 게재</a>하였으며, 추가로 삼성전자 종합기술원과의 산학협력연구 결과를 최근 <a class="hl-o" href="https://www.nature.com/articles/s41928-023-00959-3" target="_blank" rel="noopener">Nature Electronics</a>에도 게재하였습니다. 2024년부터는 한국연구재단으로부터 <span class="hl-o">중견과제</span>, <span class="hl-o">소재허브과제</span>, <span class="hl-o">In-memory computing, memcapacitor 과제</span> 등 여러과제를 수주함에 따라서, 장기적으로 참여가 가능한 열정적인 학생을 찾고 있습니다. ALD(atomic layer deposition)으로 직접 초박막을 합성하여, AFM(atomic force microscopy)으로 분석하고, 이에 대한 데이터 수집, 분석 및 AI 적용하는 전 과정에 참여할 수 있습니다.</p>
+<h4 class="r-h4">(2) Automated &amp; autonomous experiments 및 AI 적용 연구</h4>
+<p class="r-li">(모집 대상: 이공계전체 학과) 반도체, 센서, 수소저장소재 분석을 위한 AI를 활용한 자동화/자율화 연구(<span class="hl-o">삼성전자 과제, 한국연구재단 중견과제, 소재허브과제 등</span>), AI를 활용한 물성분석, 데이터 분석 등의 다양한 주제에 AI 및 머신러닝을 적용하는 연구를 수행하고 있습니다.</p>
+<h4 class="r-h4">(3) 센서소재 연구</h4>
+<p class="r-li">현재 센서소재의 기계적 물성 분석 연구(<span class="hl-o">삼성전자 과제</span>)와 AI를 활용한 센서신호 분석 연구(<span class="hl-o">한국화학연구원 과제</span>)를 진행 중에 있으며, 센서 연구를 함께할 열정적인 학생을 찾고 있습니다.</p>
+<h4 class="r-h4">(4) MLCC 소재 개발 연구</h4>
+<p class="r-li">삼성전기의 주력 제품이며, 강유전체 기반 소자인 MLCC(multilayer ceramic capacitors, 적층세라믹콘덴서)의 소재 개발 연구를 함께할 학생을 찾고 있습니다. <span class="hl-o">성균관대-삼성전기 소재분야 R&amp;E 협력 프로그램</span>의 일환으로 삼성전기로부터 2021년부터 연구비를 지원받게 되었으며, 다양한 관점에서 MLCC 연구를 함께 할 열정적인 학생을 찾고 있습니다. MLCC의 기반인 파우더 기반 유전소재 합성부터 시작하여, 물성분석과 AI 적용까지 참여할 수 있습니다.</p>
+<h4 class="r-h4">(5) 전기화학 및 금속</h4>
+<p class="r-li">연료전지 분리판에서의 전기화학 현상, 이온 움직임 등의 국부적인 금속 표면 물성 연구를 진행할 학생을 찾고 있습니다.</p>
+<p class="r-li">탄소중립을 위한 미래에너지소재인 수소저장소재를 함께 개발할 학생을 찾고 있습니다. 2022년부터 시작한 <span class="hl-o">KIST-SKKU 탄소중립 공동연구센터</span> 과제(과제명: 기계학습 및 표면분석기술 기반 고효율 고체수소저장 소재 개발, <a href="https://www.sciencedirect.com/science/article/pii/S2211285523003208?dgcid=coauthor" target="_blank" rel="noopener">Nano Energy 게재</a>)와 2025년부터 시작한 <span class="hl-o">글로벌TOP 과제</span>의 일환으로 진행하고 있으며, 수소저장소재 합성, AI 및 물성분석 연구를 수행할 학생을 찾고 있습니다.</p>
+<p class="r-li">금속 표면에서의 전기화학 현상 연구 및 에너지 응용으로의 적용을 연구할 학생을 찾고 있습니다.</p>
+<p class="r-li">재정지원: 타연구분야 학생 대비, <span class="hl-b">추가 생활비 지원</span> <span class="hl-o">(KIST 파견 연구의 경우, 박사/석박통합 별도 TO 확보 및 높은 생활비 지원)</span></p>
+<h4 class="r-h4 hl-b">(6) 싱가폴 Nanyang Technological University (NTU) 박사 공동학위 과정 (<a href="https://www.ntu.edu.sg/graduate-college/admissions/programme/Joint-PhD-Programmes#Content_C010_Col00" target="_blank" rel="noopener">링크 참고</a>) <span class="hl-o">(NTU로 입학)</span></h4>
+<p class="r-li">연구주제: Ferroelectric-integrated silicon photonics for non-volatile reconfigurable optical computing</p>
+<p class="r-li">혜택: 1) NTU와 성균관대 공동학위, 2) 학비 전액 면제, 3) 싱가폴 생활비 지원, 4) 학위기간 중, 1년은 성균관대 나머지 기간은 NTU에서 연구수행</p>
+<h4 class="r-h4 hl-b">(7) 포스닥 연구주제</h4>
+<p class="r-li">강유전체, 반도체, 전기화학, AFM, 혹은 AI 등에 대한 연구를 같이 진행할 박사님을 찾고 있습니다.</p>
+<p class="r-li">대상: 강유전체, 반도체, 전기화학 혹은 AFM관련 박사학위 예정자 혹은 소지자</p>
+<h3 class="r-h3">3. 제출 서류</h3>
+<p class="r-li">학부연구생의 경우, (대학원 진학을 전제로) 3학년부터 지원 가능</p>
+<p class="r-li">학부 및 석사졸업생과 포스닥 지원자의 경우, 이력서(자기소개서 포함) 및 성적표</p>
+<h3 class="r-h3">4. 연락처</h3>
+<p class="r-li">김윤석 교수 (yunseokkim at skku.edu)</p>
+<p class="r-li">제2공학관 25121호 (학과 사무실 왼편)</p></div>
+        <h3 class="join-h">Recruiting post-doc researchers</h3>
+        <div class="rich"><h3 class="r-h3">1. Post-doc researchers</h3>
+<p>We are currently recruiting post-doc researchers on the fields of HfO2-based ferroelectrics using atomic force microscopy (AFM) and/or machine learning. If you have a strong background on the ferroelectrics, piezoelectrics, or machine learning, you are eligible for the position. If you are interested in the position, please email to yunseokkim at skku.edu with your CV. If you are eligible, we can apply for the Brain Pool program (see the details in <a href="https://www.msit.go.kr/bbs/view.do?sCwwwode=user&amp;mId=129&amp;mPid=128&amp;bbsSeqNo=100&amp;nttSeqNo=3177548&amp;formMode=&amp;pageIndex=&amp;searchCtgry=&amp;searchCtgry2=&amp;searchCtgry3=&amp;RLS_YN=&amp;searchOpt=ALL&amp;searchTxt=" target="_blank" rel="noopener">Korean</a> or <a href="https://www.nrf.re.kr/eng/page/62a7fecb-959a-4dcb-80ff-11dcd9913d1e?ac=view&amp;post=ets4f-d62d918-dfe-ttvxd-8ft-hs111960" target="_blank" rel="noopener">English</a>)</p></div>
+      </div>
+    </details>
+  </div>
+</section>
+<section class="section soft"><div class="wrap"><div class="sec-head"><h2 class="eyebrow eyebrow-lg">News &amp; Notice</h2></div><ul class="newslist">{%- assign _months = "Jan.,Feb.,Mar.,Apr.,May,June,July,Aug.,Sep.,Oct.,Nov.,Dec." | split: "," -%}{%- assign _keys = "" -%}{%- for _it in site.news -%}{%- assign _k = _it.date | date: "%Y%m%d" | plus: 0 -%}{%- assign _inv = 99999999999 | minus: _k | prepend: "00000000000" | slice: -11, 11 -%}{%- assign _i = forloop.index0 | prepend: "0000" | slice: -4, 4 -%}{%- assign _keys = _keys | append: "," | append: _inv | append: "-" | append: _i -%}{%- endfor -%}{%- assign _ord = _keys | remove_first: "," | split: "," | sort -%}{%- assign items = site.news -%}
+{%- for _s in _ord -%}{%- assign _ix = _s | split: "-" | last | plus: 0 -%}{%- assign n = site.news[_ix] -%}{%- assign y = n.date | date: "%Y" | plus: 0 -%}{%- if y >= 2025 -%}
+<li><span class="n-date">{%- assign _mi = n.date | date: "%m" | plus: 0 | minus: 1 -%}{{ _months[_mi] }} {{ n.date | date: "%Y" }}</span><span class="n-txt{% if n.home_highlight %} hl-b{% endif %}">{% if n.short %}{{ n.short }}{% else %}{{ n.text | strip_html | strip }}{% endif %}</span></li>
+{% endif -%}{%- endfor -%}
+{%- for k in (1..9) -%}{%- for n in items -%}{%- if n.home_pin == k -%}<li class="n-pin"><span class="n-date">{%- assign _mi = n.date | date: "%m" | plus: 0 | minus: 1 -%}{{ _months[_mi] }} {{ n.date | date: "%Y" }}</span><span class="n-txt">{{ n.home_html }}</span></li>{%- endif -%}{%- endfor -%}{%- endfor -%}</ul><p class="more"><a class="inline-link" href="news.html">If you are interested in more News &amp; Notice, please click here. &#8594;</a></p></div></section>
