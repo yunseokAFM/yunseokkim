@@ -1,0 +1,73 @@
+# "되돌리기" (undo) requests from history.html.
+# history.html opens a pre-filled issue titled "되돌리기 <commit>". When the repository owner or a collaborator
+# submits it, this workflow reverts that commit on main, asks GitHub Pages to rebuild, comments the result and
+# closes the issue. Issues from anyone else are ignored.
+name: 되돌리기 (undo a change)
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+jobs:
+  revert:
+    if: >-
+      startsWith(github.event.issue.title, '되돌리기 ') &&
+      contains(fromJSON('["OWNER","COLLABORATOR","MEMBER"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Revert the commit
+        id: revert
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          ACTOR: ${{ github.event.issue.user.login }}
+        run: |
+          SHA=$(printf '%s' "$TITLE" | sed -n 's/^되돌리기 \([0-9a-f]\{7,40\}\)$/\1/p')
+          if [ -z "$SHA" ]; then
+            echo "result=제목에서 되돌릴 기록 번호를 찾지 못했습니다. 수정 기록 페이지의 [되돌리기] 버튼으로 다시 시도해 주세요." >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! git cat-file -e "$SHA^{commit}" 2>/dev/null; then
+            echo "result=기록 $SHA 를 찾지 못했습니다." >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          SUBJECT=$(git log -1 --format=%s "$SHA")
+          if git revert --no-edit "$SHA"; then
+            git commit --amend -m "되돌리기: $SUBJECT" -m "Reverts $SHA, requested by $ACTOR in issue #${{ github.event.issue.number }}."
+            git push origin HEAD:main
+            echo "result=되돌렸습니다: \"$SUBJECT\" (1~2분 뒤 홈페이지에 반영됩니다)" >> "$GITHUB_OUTPUT"
+            echo "done=yes" >> "$GITHUB_OUTPUT"
+          else
+            git revert --abort || true
+            echo "result=자동으로 되돌리지 못했습니다. 그 뒤에 같은 내용이 다시 수정되어 충돌이 났습니다. 수정 화면에서 직접 고치거나 관리자에게 요청해 주세요." >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rebuild GitHub Pages
+        if: steps.revert.outputs.done == 'yes'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            try { await github.request('POST /repos/{owner}/{repo}/pages/builds', { owner: context.repo.owner, repo: context.repo.repo }); }
+            catch (e) { core.info('Pages build request: ' + e.message); }
+
+      - name: Report and close
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          RESULT: ${{ steps.revert.outputs.result }}
+        with:
+          script: |
+            const body = process.env.RESULT || '처리 중 오류가 났습니다. Actions 탭에서 로그를 확인해 주세요.';
+            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
+            await github.rest.issues.update({ ...context.repo, issue_number: context.issue.number, state: 'closed' });
