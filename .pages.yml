@@ -71,7 +71,7 @@ content:
       - { name: order_key, label: "(고급) 번호 없는 항목의 정렬값 (번호×10, 예: 222와 223 사이 → 2225)", type: number }
 
   - name: students
-    label: "Members · 학생 (졸업하면 여기서 지우고 졸업생에 추가)"
+    label: "Members · 학생 (졸업하면 '졸업 처리' 체크)"
     type: file
     path: _data/students.yml
     list: true
@@ -86,6 +86,10 @@ content:
       - { name: education, label: "학력 (예: B.S. 2025 Sungkyunkwan University)", type: string, list: true }
       - { name: email, label: "이메일", type: string, list: true }
       - { name: email_hide_at, label: "이메일 @ 를 ' at ' 으로 표시", type: boolean }
+      - { name: graduated, label: "졸업 처리 (체크하면 학생 목록에서 빠지고 Alumni에 자동 표시)", type: boolean }
+      - { name: grad_degree, label: "졸업 학위 (비우면 구분에 따라 PhD / MS)", type: select, options: { values: ["MS", "PhD"] } }
+      - { name: grad_year, label: "졸업 연도 (예: 2027, 비우면 올해)", type: string }
+      - { name: now, label: "졸업 후 소속 (예: Samsung Electronics (삼성전자), 모르면 비워 두기)", type: string }
 
   - name: faculty
     label: "Members · 교수/포닥"

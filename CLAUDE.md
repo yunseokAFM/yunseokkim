@@ -47,9 +47,12 @@ Live site: https://yunseokafm.github.io/yunseokkim/ (GitHub Pages, Jekyll, built
 * **Home**: small hero, then a ticker with the latest 5 news items (automatic, by date).
 * **Members, students** (`students.yml`): `group` decides the section; inside it, file order. Role wording: "MS course",
   "PhD course", "Combined MS-PhD course", "Combined BS-MS course", "Combined BS-MS-PhD course". Education: "B.S. 2024 Ajou University".
-* **Graduation**: delete the entry from `students.yml` and add one to `alumni.yml` (reuse the photo): `name` "Junseong Seo (서준성)",
-  `degree` "MS, 2027" (the year must come last: it sorts the list, newest first; same year = file order), `now` "Company (한글명)".
-  Leave `now` out when unknown. Ask for the graduation year and the position if they were not given.
+* **Graduation**: in `students.yml` set `graduated: true` on the student (Pages CMS: "졸업 처리"), plus `grad_degree` ("MS" / "PhD";
+  empty = by group), `grad_year` ("2027"; empty = the build year) and `now` "Company (한글명)" (leave out when unknown). members.html
+  then drops the card from the student sections and lists the person under Alumni as "Name (한글) / MS, 2027 / now", newest year
+  first, ahead of `alumni.yml` entries of the same year. Nothing is moved between files. `alumni.yml` (`name` "Junseong Seo (서준성)",
+  `degree` "MS, 2027" with the year last, `now`) is still used for everyone already there. Ask for the graduation year and the
+  position if they were not given.
 * **Alumni / Visitors style**: name, degree, position each on its own line; degree (green) and position (black) 13.8px, 1px
   under the name (14.8px). The bracketed part of `now` stays together (`.a-par`) and moves to the next line as a whole when it does not fit.
 * Lab name: "AI-Integrated Materials Imaging Laboratory (AMI Lab)", capital I; in running text the adjective stays lower case ("AI-driven").
