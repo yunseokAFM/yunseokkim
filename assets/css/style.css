@@ -4,8 +4,8 @@
 
 :root{
   --ink:#0f1723;
-  --ink-2:#38455a;
-  --muted:#6b7789;
+  --ink-2:#000;            /* was grey #38455a; all grey text set to black, 30 Dec 2026 */
+  --muted:#000;            /* was grey #6b7789 */
   --line:#e4e8ee;
   --line-2:#f0f2f6;
   --bg:#ffffff;
@@ -396,7 +396,7 @@ button{font:inherit;color:inherit}
 .pub-txt a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .pub-txt a:hover{text-decoration-thickness:2px}
 .pub-note{color:var(--accent);font-weight:600}
-.pub-txt .pi{font-weight:700;color:var(--ink)}
+.pub-txt .pi,.pub-txt .pi.hl-b{font-weight:700;color:#000}
 .pubempty{text-align:center;color:var(--muted);padding:60px 0}
 @media (max-width:560px){.pubs li{grid-template-columns:34px 1fr;gap:10px}}
 
@@ -475,7 +475,7 @@ button{font:inherit;color:inherit}
 }
 
 /* 교수님이 원본 (Google Sites) 에서 색으로 강조한 부분 – 2026-10-16 */
-.hl-b,.hl-b a,a.hl-b,.rich .r-h4.hl-b,.pub-txt .pi.hl-b,.ni-body p.hl-b{color:#1d5fd0}
+.hl-b,.hl-b a,a.hl-b,.rich .r-h4.hl-b,.ni-body p.hl-b{color:#1d5fd0}
 .hl-o,a.hl-o{color:#c96a00}
 .hl-b,.hl-o{font-weight:600}
 .pub-hl{background:linear-gradient(90deg,rgba(29,95,208,.06),transparent 70%)}
