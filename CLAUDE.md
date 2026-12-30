@@ -1,6 +1,6 @@
 # AMI Lab homepage (The Yunseok Kim Group, SKKU) — notes for Claude
 
-Live site: https://hkimss.github.io/ami-lab/ (GitHub Pages, Jekyll, built from `main`). Reply to the user in Korean.
+Live site: https://yunseokafm.github.io/lab-homepage/ (GitHub Pages, Jekyll, built from `main`). Reply to the user in Korean.
 
 ## Before and after every edit
 1. `git pull` first — lab members also edit through Pages CMS (app.pagescms.org), which commits to GitHub.
