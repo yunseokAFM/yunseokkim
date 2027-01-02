@@ -1,0 +1,6 @@
+{%- comment -%} Text marks for entries typed in Pages CMS: [파랑]글자[/], [굵게]글자[/], [밑줄]글자[/]. Call it with t = the text. Every mark opens a span, [/] (or [/파랑]) closes it. {%- endcomment -%}
+{%- assign _f = include.t | replace: "[/파랑]", "[/]" | replace: "[/주황]", "[/]" | replace: "[/녹색]", "[/]" | replace: "[/금색]", "[/]" | replace: "[/굵게]", "[/]" | replace: "[/밑줄]", "[/]" -%}
+{%- assign _f = _f | replace: "[파랑]", "[#1d5fd0]" | replace: "[주황]", "[#c96a00]" | replace: "[녹색]", "[#124532]" | replace: "[금색]", "[#8a6320]" -%}
+{%- assign _f = _f | replace: "[굵게]", '<span class="tb">' | replace: "[밑줄]", '<span class="tu">' | replace: "[/]", "</span>" -%}
+{%- assign _g = _f | split: "[#" -%}
+{%- for _p in _g -%}{%- assign _e = _p | slice: 6, 1 -%}{%- if forloop.first -%}{{ _p }}{%- elsif _e == "]" -%}<span class="tc" style="color:#{{ _p | slice: 0, 6 }}">{{ _p | slice: 7, 99999 }}{%- else -%}[#{{ _p }}{%- endif -%}{%- endfor -%}

@@ -20,7 +20,12 @@ content:
       default: { sort: date, order: desc }
     fields:
       - { name: date, label: "날짜 (사이트에는 'Nov. 2026'처럼 달까지만 표시)", type: date, required: true }
-      - { name: text, label: "내용", type: rich-text, required: true }
+      - name: text
+        label: "내용"
+        type: rich-text
+        required: true
+        description: "글자에 색·굵게·밑줄을 넣으려면 [글 꾸미기](https://yunseokafm.github.io/yunseokkim/write.html)에서 쓰고 복사해 붙여넣으세요. `[파랑]글자[/]`처럼 보이는 부분은 홈페이지에서 색으로 나옵니다."
+        options: { format: html }
       - name: images
         label: "사진"
         type: object
@@ -28,7 +33,7 @@ content:
         fields:
           - { name: src, label: "사진 파일", type: image }
           - { name: alt, label: "사진 설명 (비워 두면 내용 앞부분 사용)", type: string }
-      - { name: short, label: "홈 화면용 짧은 문장 (비워 두면 내용 그대로)", type: string }
+      - { name: short, label: "홈 화면용 짧은 문장 (비워 두면 내용 그대로)", type: string, description: "색·굵게·밑줄: [글 꾸미기](https://yunseokafm.github.io/yunseokkim/write.html)에서 쓰고 복사해 붙여넣으세요." }
       - { name: home_highlight, label: "홈 화면에서 파란색 강조", type: boolean }
       - { name: home_pin, label: "(고급) 홈 화면 아래 고정 순서 1, 2, 3…", type: number }
       - { name: home_html, label: "(고급) 고정 항목의 홈 화면 HTML", type: text }
@@ -65,7 +70,7 @@ content:
     fields:
       - { name: num, label: "번호 (예: 227)", type: number, required: true }
       - { name: year, label: "연도 (예: 2026)", type: string, required: true }
-      - { name: text, label: "인용문 (\"제목\", 저자, 저널 권, 쪽 (연도)) — Yunseok Kim은 자동으로 굵게", type: text, required: true }
+      - { name: text, label: "인용문 (\"제목\", 저자, 저널 권, 쪽 (연도)) — Yunseok Kim은 자동으로 굵게", type: text, required: true, description: "색·굵게·밑줄: [글 꾸미기](https://yunseokafm.github.io/yunseokkim/write.html)에서 쓰고 복사해 붙여넣으세요." }
       - { name: note, label: "비고 (예: [IF 14.1, corresponding author])", type: string }
       - { name: highlight, label: "강조 표시 (그 해 맨 위로 올라감)", type: boolean }
       - { name: order_key, label: "(고급) 번호 없는 항목의 정렬값 (번호×10, 예: 222와 223 사이 → 2225)", type: number }

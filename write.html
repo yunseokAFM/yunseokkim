@@ -1,0 +1,190 @@
+---
+layout: default
+title: 글 꾸미기 | The Yunseok Kim Group
+description: 홈페이지 글 꾸미기 (관리용)
+nav: none
+noindex: true
+---
+{% raw %}
+<style>
+.w-box{max-width:860px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.w-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;background:var(--soft);border-bottom:1px solid var(--line)}
+.w-bar button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:38px;height:38px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#000;font-size:15px;cursor:pointer}
+.w-bar button:hover{border-color:#9fb0a8}
+.w-bar button.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-tint);background:var(--brand-tint)}
+.w-bar .sw{width:18px;height:18px;border-radius:5px;flex:0 0 auto}
+.w-bar .nm{font-size:13.5px;font-weight:600}
+.w-sep{width:1px;height:24px;background:var(--line);margin:0 4px}
+.w-ed{min-height:190px;padding:18px 20px;font-size:15.4px;line-height:1.65;outline:none;overflow-wrap:anywhere}
+.w-ed p,.w-ed div{margin:0 0 .6em}
+.w-ed u{text-underline-offset:3px}
+.w-ed:empty::before{content:attr(data-ph);color:#777}
+.w-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px;border-top:1px solid var(--line)}
+.w-foot .btn.small{margin:0;border:0;cursor:pointer;font-size:14.5px}
+.w-foot .w-clear{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 13px;font-size:13.5px;cursor:pointer}
+.w-msg{margin:0;font-size:14px;font-weight:600;color:var(--brand)}
+.w-help{max-width:860px;margin-top:24px;font-size:14.4px;line-height:1.75}
+.w-help li{list-style:decimal;margin-left:20px}
+.w-help p{margin-top:12px}
+</style>
+{% endraw %}
+<section class="page-head"><div class="wrap"><h1 class="eyebrow eyebrow-lg">글 꾸미기</h1><p class="lead">글자를 드래그하고 굵게, 밑줄, 색을 누르세요. 다 되면 <b>복사</b>해서 입력 칸에 붙여넣습니다.</p></div></section>
+<section class="section"><div class="wrap">
+  <div class="w-box">
+    <div class="w-bar" id="wbar" role="toolbar" aria-label="글자 꾸미기">
+      <button type="button" data-cmd="bold" title="굵게 (Ctrl+B)"><b>가</b><span class="nm">굵게</span></button>
+      <button type="button" data-cmd="underline" title="밑줄 (Ctrl+U)"><u>가</u><span class="nm">밑줄</span></button>
+      <span class="w-sep"></span>
+      <button type="button" data-color="#000000"><span class="sw" style="background:#000"></span><span class="nm">검정</span></button>
+      <button type="button" data-color="#1d5fd0"><span class="sw" style="background:#1d5fd0"></span><span class="nm" style="color:#1d5fd0">파랑</span></button>
+      <button type="button" data-color="#c96a00"><span class="sw" style="background:#c96a00"></span><span class="nm" style="color:#c96a00">주황</span></button>
+      <button type="button" data-color="#124532"><span class="sw" style="background:#124532"></span><span class="nm" style="color:#124532">녹색</span></button>
+      <button type="button" data-color="#8a6320"><span class="sw" style="background:#8a6320"></span><span class="nm" style="color:#8a6320">금색</span></button>
+      <span class="w-sep"></span>
+      <button type="button" data-cmd="undo" title="실행 취소 (Ctrl+Z)"><span class="nm">실행 취소</span></button>
+      <button type="button" data-cmd="removeFormat" title="드래그한 부분의 꾸밈 지우기"><span class="nm">꾸밈 지우기</span></button>
+    </div>
+    <div class="w-ed" id="wed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="글" spellcheck="false" data-ph="여기에 글을 쓰거나 붙여넣으세요."></div>
+    <div class="w-foot"><button type="button" class="btn small" id="wcopy">복사</button><button type="button" class="w-clear" id="wclear">모두 지우기</button><p class="w-msg" id="wmsg" role="status"></p></div>
+  </div>
+  <div class="w-help">
+    <ol>
+      <li>글을 쓰고, 꾸밀 글자를 드래그한 뒤 위의 버튼을 누릅니다. 보이는 그대로 홈페이지에 나옵니다.</li>
+      <li><b>복사</b>를 누르고, 홈페이지 입력 화면의 칸(뉴스 내용, 홈 화면용 짧은 문장, 논문 인용문)에 Ctrl+V로 붙여넣습니다.</li>
+      <li>붙여넣으면 색이 <code>[파랑]글자[/]</code>처럼 보이는데, 홈페이지에는 색으로 나오니 그대로 저장하면 됩니다.</li>
+    </ol>
+    <p>이미 올린 글을 고칠 때는 입력 칸의 글을 복사해 여기에 붙여넣으면 색이 다시 보입니다.</p>
+  </div>
+</div></section>
+{% raw %}
+<script>
+/* Word-like helper for Pages CMS, which has no colour button. Copies text with the marks of _includes/fmt.html:
+   text/plain for plain boxes ([굵게] …) and text/html for the rich-text box (<strong>, <u>; colours stay marks). */
+(function () {
+  var ed = document.getElementById("wed"), bar = document.getElementById("wbar"), msg = document.getElementById("wmsg");
+  var NAME = { "#1d5fd0": "파랑", "#c96a00": "주황", "#124532": "녹색", "#8a6320": "금색" }, HEX = {};
+  Object.keys(NAME).forEach(function (h) { HEX[NAME[h]] = h; });
+  var payload = null, last = null;
+
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function toHex(c) { var m = /(\d+)\D+(\d+)\D+(\d+)/.exec(c || ""); return m ? "#" + [1, 2, 3].map(function (i) { return ("0" + (+m[i]).toString(16)).slice(-2); }).join("") : ""; }
+  function css(c) { try { document.execCommand("styleWithCSS", false, c); } catch (e) {} }
+
+  function mark() {
+    var s = getSelection(); if (!s.rangeCount || !ed.contains(s.anchorNode)) return;
+    last = s.getRangeAt(0).cloneRange();
+    var col = toHex(document.queryCommandValue("foreColor"));
+    bar.querySelectorAll("button").forEach(function (b) {
+      var c = b.getAttribute("data-cmd"), k = b.getAttribute("data-color");
+      b.classList.toggle("on", k ? (k === col) : (c === "bold" || c === "underline") && document.queryCommandState(c));
+    });
+  }
+  function back() {
+    ed.focus({ preventScroll: true });
+    var s = getSelection();
+    if (last && !(s.rangeCount && ed.contains(s.anchorNode))) { s.removeAllRanges(); s.addRange(last); }
+  }
+  bar.addEventListener("mousedown", function (e) { if (e.target.closest("button")) e.preventDefault(); });
+  bar.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    back(); css(false);
+    if (b.hasAttribute("data-color")) document.execCommand("foreColor", false, b.getAttribute("data-color"));
+    else document.execCommand(b.getAttribute("data-cmd"));
+    msg.textContent = ""; mark();
+  });
+  document.addEventListener("selectionchange", mark);
+  ed.addEventListener("input", function () { msg.textContent = ""; if (!ed.textContent && !ed.querySelector("p,div")) ed.innerHTML = ""; });
+
+  // pasted text: marks become real formatting, everything else comes in as plain text
+  function fromMarks(line) {
+    var open = [], out = "", re = /\[(\/[^\[\]\s]*|#[0-9a-fA-F]{6}|파랑|주황|녹색|금색|굵게|밑줄)\]/g, i = 0, m;
+    while ((m = re.exec(line))) {
+      out += esc(line.slice(i, m.index)); i = re.lastIndex;
+      var k = m[1];
+      if (k[0] === "/") { out += open.length ? open.pop() : ""; }
+      else if (k === "굵게") { out += "<b>"; open.push("</b>"); }
+      else if (k === "밑줄") { out += "<u>"; open.push("</u>"); }
+      else { out += '<font color="' + (HEX[k] || k) + '">'; open.push("</font>"); }
+    }
+    return out + esc(line.slice(i)) + open.reverse().join("");
+  }
+  // bold / underline copied from the rich-text box arrive as tags: turn them into marks first
+  function plainOf(html) {
+    var d = new DOMParser().parseFromString(html, "text/html").body;
+    d.querySelectorAll("style,script").forEach(function (n) { n.remove(); });
+    (function walk(n) {
+      [].slice.call(n.childNodes).forEach(function (c) { if (c.nodeType === 1) walk(c); });
+      if (n.nodeType !== 1) return;
+      var t = n.tagName, fw = n.style && n.style.fontWeight;
+      if (t === "STRONG" || (t === "B" && fw !== "normal")) { n.prepend("[굵게]"); n.append("[/]"); }
+      if (t === "U") { n.prepend("[밑줄]"); n.append("[/]"); }
+      if (/^(P|DIV|LI|H[1-6])$/.test(t) || t === "BR") n.after("\n");
+    })(d);
+    return d.textContent;
+  }
+  ed.addEventListener("paste", function (e) {
+    e.preventDefault();
+    var h = e.clipboardData.getData("text/html"), t = e.clipboardData.getData("text/plain");
+    if (/<(strong|b|u)[\s>]/i.test(h) && !/\[(굵게|밑줄)\]/.test(t)) t = plainOf(h);
+    var lines = t.replace(/\r/g, "").replace(/\u00a0/g, " ").split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    document.execCommand("insertHTML", false, lines.length > 1 ? lines.map(function (l) { return "<p>" + fromMarks(l) + "</p>"; }).join("") : fromMarks(t.replace(/\s*\n\s*/g, " ")));
+  });
+
+  // editor -> paragraphs of runs {t, c, b, u}
+  function read() {
+    var ps = [[]];
+    function brk() { if (ps[ps.length - 1].length) ps.push([]); }
+    (function walk(n, f) {
+      [].forEach.call(n.childNodes, function (c) {
+        if (c.nodeType === 3) {
+          var s = c.nodeValue.replace(/[\u00a0\n\t]/g, " "); if (!s) return;
+          var p = ps[ps.length - 1], q = p[p.length - 1];
+          if (q && q.c === f.c && q.b === f.b && q.u === f.u) q.t += s; else p.push({ t: s, c: f.c, b: f.b, u: f.u });
+          return;
+        }
+        if (c.nodeType !== 1) return;
+        if (c.tagName === "BR") { brk(); return; }
+        var g = { c: f.c, b: f.b, u: f.u }, st = c.style, t = c.tagName;
+        if (t === "B" || t === "STRONG" || /^(bold|[6-9]00)$/.test(st.fontWeight)) g.b = true;
+        if (/^(normal|400)$/.test(st.fontWeight)) g.b = false;
+        if (t === "U" || /underline/.test(st.textDecoration)) g.u = true;
+        var col = t === "FONT" && c.getAttribute("color") ? c.getAttribute("color").toLowerCase() : toHex(st.color);
+        if (col) g.c = col === "#000000" ? "" : col;
+        var block = /^(P|DIV|LI|H[1-6])$/.test(t);
+        if (block) brk(); walk(c, g); if (block) brk();
+      });
+    })(ed, { c: "", b: false, u: false });
+    return ps.filter(function (p) { return p.some(function (r) { return r.t.trim(); }); });
+  }
+  function write(runs, keys, html) {
+    if (!keys.length) return runs.map(function (r) { return html ? esc(r.t) : r.t; }).join("");
+    var k = keys[0], out = "", i = 0;
+    while (i < runs.length) {
+      var j = i; while (j < runs.length && runs[j][k] === runs[i][k]) j++;
+      var v = runs[i][k], s = write(runs.slice(i, j), keys.slice(1), html);
+      if (v && s.trim()) s = k === "c" ? "[" + (NAME[v] || v) + "]" + s + "[/]" : html ? (k === "b" ? "<strong>" + s + "</strong>" : "<u>" + s + "</u>") : (k === "b" ? "[굵게]" : "[밑줄]") + s + "[/]";
+      out += s; i = j;
+    }
+    return out;
+  }
+  function build() {
+    var ps = read(), K = ["c", "b", "u"];
+    return { plain: ps.map(function (p) { return write(p, K, false).trim(); }).join("\n"),
+             html: ps.map(function (p) { return "<p>" + write(p, K, true).trim() + "</p>"; }).join("") };
+  }
+  document.addEventListener("copy", function (e) {
+    if (!payload) return;
+    e.preventDefault(); e.clipboardData.setData("text/plain", payload.plain); e.clipboardData.setData("text/html", payload.html);
+  });
+  document.getElementById("wcopy").addEventListener("click", function () {
+    var p = build();
+    if (!p.plain) { msg.textContent = "글이 비어 있습니다."; return; }
+    payload = p; var ok = document.execCommand("copy"); payload = null;
+    msg.textContent = ok ? "복사했습니다. 입력 칸에 Ctrl+V로 붙여넣으세요." : "복사하지 못했습니다. 다시 눌러 주세요.";
+  });
+  document.getElementById("wclear").addEventListener("click", function () {
+    ed.focus(); document.execCommand("selectAll"); document.execCommand("delete"); ed.innerHTML = ""; msg.textContent = "";
+  });
+})();
+</script>
+{% endraw %}

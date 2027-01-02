@@ -20,6 +20,11 @@ Live site: https://yunseokafm.github.io/yunseokkim/ (GitHub Pages, Jekyll, built
     its year), `order_key` (num×10 for unnumbered entries). Never name a field `no` (YAML reads it as false) or `sort` /
     `size` / `first` (Jekyll's Liquid treats them as methods: `sort` crashed the GitHub build with "stack level too deep").
   * New entry = new file (any name, e.g. `_news/2026-12-05-award.md`). The templates sort by date / year / number.
+* **Colour / bold / underline inside an entry** (`_includes/fmt.html`): `[파랑]글자[/]`, also 주황, 녹색, 금색 (the site's own text colours),
+  굵게, 밑줄. Works in news `text` / `short` and publications `text`. The Pages CMS editor has no colour button, so `write.html` (글 꾸미기,
+  not in the nav, linked under those boxes) is a Word-like editor with colour buttons whose [복사] gives text with these marks. Keep the
+  colour list the same in `fmt.html`, `write.html` and `history.html`. News `text` must keep `options: format: html` in `.pages.yml`
+  (the default saves Markdown, which the site prints as is).
 * `_data/*.yml` — the other lists: `students.yml` (`group`: "Ph.D. students" / "M.S. students"), `faculty.yml`, `staff.yml`
   (page order); `alumni.yml`, `visitors.yml`, `urp.yml` (newest first; sorted by year / term anyway).
 * `.pages.yml` — the Pages CMS forms; keep field names in sync with the files above.

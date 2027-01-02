@@ -15,8 +15,8 @@ nav: Publications
   <div id="publist">{%- assign last = "" -%}
 {%- for _s in _ord -%}{%- assign _ix = _s | split: "-" | last | plus: 0 -%}{%- assign p = site.publications[_ix] -%}
 {%- assign yr = p.year | append: "" -%}{%- if yr != last -%}{%- if last != "" -%}</ol></section>{%- endif -%}{%- assign yid = yr | remove: " " | remove: "-" -%}<section class="pub-year" id="y{{ yid }}"><h2>{{ yr }}</h2><ol class="pubs">{%- assign last = yr -%}{%- endif -%}
-{%- if p.text contains 'class="pi' -%}{%- assign t = p.text -%}{%- else -%}{%- assign t = p.text | replace: "Yunseok Kim", '<b class="pi">Yunseok Kim</b>' -%}{%- endif -%}
-<li class="pub{% if p.highlight %} pub-hl{% endif %}" data-s="{{ p.text | append: ' ' | append: p.note | strip_html | strip | downcase | escape }}"><span class="pub-no">{% if p.num %}{% if p.num < 10 %}0{% endif %}{{ p.num }}{% else %}—{% endif %}</span><div class="pub-txt">{{ t }}{% if p.note %} <span class="pub-note">{{ p.note }}</span>{% endif %}</div></li>
+{%- if p.text contains 'class="pi' -%}{%- assign t = p.text -%}{%- else -%}{%- assign t = p.text | replace: "Yunseok Kim", '<b class="pi">Yunseok Kim</b>' -%}{%- endif -%}{%- if t contains "[" -%}{%- capture t -%}{% include fmt.html t=t %}{%- endcapture -%}{%- endif -%}
+<li class="pub{% if p.highlight %} pub-hl{% endif %}" data-s="{{ t | append: ' ' | append: p.note | strip_html | strip | downcase | escape }}"><span class="pub-no">{% if p.num %}{% if p.num < 10 %}0{% endif %}{{ p.num }}{% else %}—{% endif %}</span><div class="pub-txt">{{ t }}{% if p.note %} <span class="pub-note">{{ p.note }}</span>{% endif %}</div></li>
 {%- endfor -%}</ol></section></div>
   <p id="pubempty" class="pubempty" hidden>No matching publication.</p>
 </div></section>

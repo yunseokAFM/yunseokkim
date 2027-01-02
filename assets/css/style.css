@@ -507,6 +507,10 @@ button{font:inherit;color:inherit}
 .hl-b,.hl-b a,a.hl-b,.rich .r-h4.hl-b,.ni-body p.hl-b{color:#1d5fd0}
 .hl-o,a.hl-o{color:#c96a00}
 .hl-b,.hl-o{font-weight:600}
+/* text marks typed in Pages CMS (_includes/fmt.html): colour, bold, underline */
+.tc a{color:inherit}
+.tb,.ni-body strong{font-weight:700}
+.tu,.ni-body u{text-decoration:underline;text-underline-offset:3px}
 .pub-hl{background:linear-gradient(90deg,rgba(29,95,208,.06),transparent 70%)}
 
 /* Students: 가로형 카드, 한 줄 3명 – 2026-10-16 (csiagentgroup.com/people 참고) */

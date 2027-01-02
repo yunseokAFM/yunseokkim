@@ -64,7 +64,7 @@ noindex: true
   var list = document.getElementById("hlist"), status = document.getElementById("hstatus"), more = document.getElementById("hmore");
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function strip(html) { var d = document.createElement("div"); d.innerHTML = html; return (d.textContent || "").replace(/\s+/g, " ").trim(); }
+  function strip(html) { var d = document.createElement("div"); d.innerHTML = html; return (d.textContent || "").replace(/\[(?:#[0-9a-fA-F]{6}|\/?(?:파랑|주황|녹색|금색|굵게|밑줄)|\/)\]/g, "").replace(/\s+/g, " ").trim(); }
   function when(iso) {
     var d = new Date(iso), p = function (n) { return (n < 10 ? "0" : "") + n; };
     return { day: d.getFullYear() + "." + p(d.getMonth() + 1) + "." + p(d.getDate()), time: p(d.getHours()) + ":" + p(d.getMinutes()) };

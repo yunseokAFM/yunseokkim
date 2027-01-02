@@ -29,6 +29,16 @@ def split_fm(s):
     return yaml.safe_load(fm) or {}, body.lstrip("\n")
 
 
+def expand(site, src):
+    """Jekyll's {% include file.html key=value %}, written inline because python-liquid's include has another syntax."""
+    def one(m):
+        body = open(os.path.join(site, "_includes", m[1]), encoding="utf8").read()
+        body = re.sub(r"{%-? comment.*?endcomment -?%}\s*", "", body, flags=re.S)
+        sets = "".join("{%%- assign include_%s = %s -%%}" % kv for kv in re.findall(r"(\w+)=(\S+)", m[2]))
+        return sets + body.replace("include.", "include_")
+    return re.sub(r"{%-?\s*include\s+(\S+)\s*(.*?)\s*-?%}", one, src)
+
+
 def build(site):
     cfg = yaml.safe_load(open(os.path.join(site, "_config.yml"), encoding="utf8")) or {}
     excl = set(cfg.get("exclude", []))
@@ -63,7 +73,7 @@ def build(site):
                 fm, body = split_fm(open(src, encoding="utf8").read())
                 if fm is not None:
                     ctx = {"site": site_vars, "page": fm}
-                    content = ENV.parse(body).render(ctx)
+                    content = ENV.parse(expand(site, body)).render(ctx)
                     layout = open(os.path.join(site, "_layouts", fm.get("layout", "default") + ".html"), encoding="utf8").read()
                     open(dst, "w", encoding="utf8").write(ENV.parse(layout).render({"content": content, **ctx}))
                     continue
