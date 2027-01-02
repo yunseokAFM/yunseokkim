@@ -198,3 +198,39 @@
     if (document.activeElement) document.activeElement.blur();
   });
 })();
+
+/* home: small photo slides (.slides) ---------------------------------------
+   Swipe, arrows or dots; moves on by itself every 5 s until the reader uses it (never with prefers-reduced-motion). */
+(function () {
+  var box = document.querySelector('.slides');
+  if (!box) return;
+  var track = box.querySelector('.sl-track'), dots = box.querySelector('.sl-dots'), n = track.children.length;
+  var still = window.matchMedia('(prefers-reduced-motion:reduce)').matches, over = false, timer = null;
+  function at() { return Math.round(track.scrollLeft / track.clientWidth) || 0; }
+  function go(i) { track.scrollTo({ left: ((i + n) % n) * track.clientWidth, behavior: still ? 'auto' : 'smooth' }); }
+  function stop() { clearInterval(timer); }
+  function mark() {
+    var k = at();
+    [].forEach.call(dots.children, function (d, i) {
+      d.classList.toggle('is-on', i === k);
+      d.setAttribute('aria-current', i === k ? 'true' : 'false');
+    });
+  }
+  for (var i = 0; i < n; i++) (function (i) {
+    var d = document.createElement('button');
+    d.type = 'button'; d.setAttribute('aria-label', 'Slide ' + (i + 1));
+    d.addEventListener('click', function () { stop(); go(i); });
+    dots.appendChild(d);
+  })(i);
+  box.querySelectorAll('.sl-btn').forEach(function (b) {
+    b.addEventListener('click', function () { stop(); go(at() + Number(b.getAttribute('data-step'))); });
+  });
+  track.addEventListener('scroll', mark, { passive: true });
+  track.addEventListener('touchstart', stop, { passive: true });
+  box.addEventListener('mouseenter', function () { over = true; });
+  box.addEventListener('mouseleave', function () { over = false; });
+  box.addEventListener('focusin', function () { over = true; });
+  box.addEventListener('focusout', function () { over = false; });
+  if (!still) timer = setInterval(function () { if (!over && !document.hidden) go(at() + 1); }, 5000);
+  mark();
+})();

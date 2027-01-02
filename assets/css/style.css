@@ -77,6 +77,16 @@ button{font:inherit;color:inherit}
   .nav a{padding:11px 12px;font-size:16px}
 }
 
+/* phones: the whole header, menu button included, fits the screen width */
+@media (max-width:440px){
+  .head-in{gap:10px;padding:0 16px}
+  .brand{gap:8px}
+  .brand-mark{height:24px}
+  .brand-txt b{font-size:13px;white-space:nowrap}
+  .brand-emblem{height:34px;width:34px;margin-left:0}
+}
+@media (max-width:359px){.brand-emblem{display:none}}
+
 /* ---------------------------------------------------------- hero */
 .hero{
   position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#0b2e21;
@@ -195,14 +205,33 @@ button{font:inherit;color:inherit}
 .muted{color:var(--muted)}
 
 /* ---------------------------------------------------------- home: about */
-.about-grid{display:grid;grid-template-columns:1.45fr .95fr;gap:40px;align-items:start}
-.about-en{font-size:16.2px;line-height:1.62;color:var(--ink-2);max-width:60ch}
+.about-grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px;align-items:center}
+.about-en{font-size:16.2px;line-height:1.62;color:var(--ink-2);margin-bottom:18px}
 .about-ko{
   background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);
   padding:20px 22px;font-size:14.4px;color:var(--ink-2);line-height:1.72;
 }
 .about-note{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13.8px}
-@media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:26px}}
+@media (max-width:900px){.about-grid{grid-template-columns:minmax(0,1fr);gap:26px}.slides{width:100%;max-width:420px;margin:0 auto}}
+
+/* ---------------------------------------------------------- home: small photo slides next to About */
+.slides{min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden}
+.sl-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.sl-track::-webkit-scrollbar{display:none}
+.sl-track li{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.sl-track a{display:block;color:var(--ink)}
+.sl-track a:hover{text-decoration:none}
+.sl-track a:hover b{text-decoration:underline;text-underline-offset:3px}
+.sl-img{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;padding:12px}
+.sl-img img{max-width:100%;max-height:100%;width:auto;height:auto}
+.sl-cap{display:flex;align-items:baseline;justify-content:center;gap:10px;padding:10px 14px 2px;border-top:1px solid var(--line);font-size:14px}
+.sl-nav{display:flex;align-items:center;justify-content:center;gap:6px;padding:2px 10px 6px}
+.sl-btn{width:32px;height:32px;border:0;background:none;color:var(--brand);font-size:22px;line-height:1;cursor:pointer;border-radius:8px}
+.sl-btn:hover{background:var(--brand-tint)}
+.sl-dots{display:flex}
+.sl-dots button{width:22px;height:28px;padding:0;border:0;background:none;cursor:pointer}
+.sl-dots button::before{content:"";display:block;width:8px;height:8px;margin:0 auto;border-radius:50%;background:#c2ccd2}
+.sl-dots button.is-on::before{background:var(--brand)}
 
 /* ---------------------------------------------------------- home: research cards */
 .rcards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -558,8 +587,7 @@ button{font:inherit;color:inherit}
 [hidden]{display:none !important}
 .ptabs{position:sticky;top:58px;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);
   border-bottom:1px solid var(--line)}
-.ptabs-in{display:flex;gap:6px;padding-top:10px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}
-.ptabs-in::-webkit-scrollbar{display:none}
+.ptabs-in{display:flex;gap:6px;padding-top:10px;padding-bottom:10px}
 .ptab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;
   padding:9px 14px 10px;border:1px solid transparent;border-radius:10px;background:transparent;cursor:pointer;
   font:inherit;color:var(--ink-2);transition:background .18s,border-color .18s,color .18s}
@@ -574,9 +602,18 @@ button{font:inherit;color:inherit}
 .pareas.p-fade > [data-area]:not([hidden]){animation:p-fade .35s ease both}
 @keyframes p-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pareas.p-fade > [data-area]{animation:none}}
+/* narrow screens: every tab stays visible on one row (short names .pt-s), never a sideways scroll */
+.pt-s{display:none}
 @media (max-width:900px){
-  .ptab{flex:0 0 auto;max-width:220px}
-  .ptab .pt-name{font-size:12.8px}
+  .ptabs-in{gap:4px;padding-top:7px;padding-bottom:7px}
+  .ptab,.ptab:first-child{flex:1 1 0;align-items:center;text-align:center;padding:7px 2px 8px}
+  .ptab .pt-name{font-size:13px;white-space:nowrap}
+  .pt-l{display:none}
+  .pt-s{display:inline}
+}
+@media (max-width:400px){
+  .ptabs-in{padding-left:10px;padding-right:10px;gap:2px}
+  .ptab .pt-name{font-size:12.2px}
 }
 
 /* nav dropdowns (Research, Members) */

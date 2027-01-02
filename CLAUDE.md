@@ -44,6 +44,10 @@ Live site: https://yunseokafm.github.io/yunseokkim/ (GitHub Pages, Jekyll, built
   the page scrolls freely and the tab of the section in view lights up. The header dropdowns do the same. Code: "page tabs"
   in `assets/js/main.js`. `research-src/rv15_site.py` (lab PC) would regenerate research.html without the tabs: do not run it
   over the current page.
+  On narrow screens (900 px and below) every tab must be visible on one row without sideways scrolling: each tab has a long
+  name (`.pt-l`) and a short one (`.pt-s`).
+* **Home slides**: small photo slides (`.slides` in index.html) beside the About text: Science 2022 paper and 이달의 과학기술인상.
+  A new slide = one more `<li>`; dots are made by main.js. Keep it small (the user did not want large cards).
 * **Home**: small hero, then a ticker with the latest 5 news items (automatic, by date).
 * **Members, students** (`students.yml`): `group` decides the section; inside it, file order. Role wording: "MS course",
   "PhD course", "Combined MS-PhD course", "Combined BS-MS course", "Combined BS-MS-PhD course". Education: "B.S. 2024 Ajou University".
